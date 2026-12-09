@@ -6,7 +6,7 @@ chaque composant est bien dupliqué. On écrira ensuite une classe de polynômes
 avec ses opérateurs, pour décrire un filtre par sa fonction de transfert.
 Reprenez votre code du TD 5 ou `checkpoints/s05`.
 
-## 1. Compter les composants
+## 1. Compter les composants (15 min)
 
 On veut savoir combien d'objets `Component` existent à un instant donné. Ce
 nombre ne dépend d'aucun composant en particulier : on le range dans un champ
@@ -53,7 +53,7 @@ reste-t-il juste ?
 
 Pourquoi `live_count_` est-il privé ?
 
-## 2. Copier un circuit
+## 2. Copier un circuit (55 min)
 
 ### Copie interdite
 
@@ -226,7 +226,7 @@ std::cout << filter.impedance(1000.0) << '\n';
 Que se passe-t-il ? Corrigez l'opérateur pour qu'il ne fasse rien quand
 `&other == this`. Faites de même pour `Parallel`.
 
-## 3. Afficher un composant
+## 3. Afficher un composant (10 min)
 
 On voudrait écrire `std::cout << filter`. Pour un objet, `std::cout << filter`
 appelle une fonction `operator<<(std::cout, filter)`. Déclarez dans
@@ -244,7 +244,7 @@ qui renvoie `void`.
 
 Passez-lui une `Series` : quelle description s'affiche, et pourquoi ?
 
-## 4. Un polynôme
+## 4. Un polynôme (35 min)
 
 Une fonction de transfert de filtre s'écrit comme un quotient de deux
 polynômes en $s = j\omega = 2\pi j f$. Par exemple, pour le passe-bas RC du TD 5 :
@@ -307,7 +307,7 @@ En C++20, `p != q` compile alors que vous n'avez écrit que `==`. Vérifiez-le.
 Pourquoi n'y a-t-il pas de version non `const` de `operator[]`, qui permettrait
 d'écrire `p[2] = 0.0;` ? Quelle propriété de la classe pourrait-elle casser ?
 
-## 5. Fonctions de transfert rationnelles
+## 5. Fonctions de transfert rationnelles (30 min)
 
 Créez une classe `RationalFunction`, dérivée de `TransferFunction`, qui contient
 deux `Polynomial` : le numérateur $N$ et le dénominateur $D$.
